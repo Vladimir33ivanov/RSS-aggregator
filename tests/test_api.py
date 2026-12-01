@@ -82,3 +82,12 @@ def test_list_sources_filtered_by_category():
     body = response.json()
     assert all(s["category"] == "sport" for s in body)
     assert any(s["url"] == "https://sport.example/rss" for s in body)
+
+
+def test_add_source_without_name_returns_422():
+    response = client.post(
+        "/sources",
+        json={"url": "https://example.com/rss"},
+    )
+
+    assert response.status_code == 422
